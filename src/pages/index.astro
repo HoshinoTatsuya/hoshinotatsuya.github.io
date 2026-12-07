@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const date = (value: Date) => value.toISOString().slice(0, 10);
+---
+
+<Base
+  title="Hoshino Tatsuya — engineering notes"
+  description="Defects that show up only in production — SSRF, Postgres transactions and pools, migrations, row-level security, job queues — with reproductions and the open-source packages that fix them."
+>
+  <h1>Engineering notes</h1>
+  <p>
+    Defects that show up only in production: SSRF, Postgres transactions and pools, migrations, row-level security, job
+    queues. Every article comes with a reproduction you can run, and the numbers it printed.
+  </p>
+  {posts.length === 0 && <p class="meta">The first article is on its way.</p>}
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <p class="meta">
+            <time datetime={post.data.published.toISOString()}>{date(post.data.published)}</time>
+            {post.data.package && <> · {post.data.package}</>}
+          </p>
+          <p>{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

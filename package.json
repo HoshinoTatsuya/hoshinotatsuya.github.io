@@ -1,0 +1,22 @@
+{
+  "name": "hoshinotatsuya-blog",
+  "private": true,
+  "type": "module",
+  "description": "Engineering notes: the defects behind the @hoshinotatsuya npm packages, with reproductions.",
+  "author": "Hoshino_Tatsuya",
+  "license": "CC-BY-4.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.4.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-site.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  }
+}

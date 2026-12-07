@@ -1,0 +1,53 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, type = 'website' } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
+const siteName = 'Hoshino Tatsuya — engineering notes';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? title : `${title} · Hoshino Tatsuya`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">Hoshino Tatsuya</a>
+      <nav>
+        <a href="/">Articles</a>
+        <a href="https://github.com/HoshinoTatsuya">GitHub</a>
+        <a href="https://www.npmjs.com/~hoshinotatsuya">npm</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code in articles: MIT. No cookies, no
+        analytics, no trackers.
+      </p>
+    </footer>
+  </body>
+</html>

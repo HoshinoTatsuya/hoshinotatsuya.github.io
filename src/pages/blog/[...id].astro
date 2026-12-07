@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = (value: Date) => value.toISOString().slice(0, 10);
+---
+
+<Base title={post.data.title} description={post.data.description} type="article">
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={post.data.published.toISOString()}>{date(post.data.published)}</time>
+      {
+        post.data.updated && (
+          <>
+            {' '}
+            · updated <time datetime={post.data.updated.toISOString()}>{date(post.data.updated)}</time>
+          </>
+        )
+      }
+    </p>
+    <Content />
+    {
+      post.data.package && post.data.repo && (
+        <aside class="package-note">
+          The fix described here is published as <a href={`https://www.npmjs.com/package/${post.data.package}`}>{post.data.package}</a>{' '}
+          (MIT). Source, tests and the reproduction: <a href={post.data.repo}>{post.data.repo.replace('https://', '')}</a>.
+          Issues and corrections are welcome there.
+        </aside>
+      )
+    }
+  </article>
+</Base>
